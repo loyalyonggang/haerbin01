@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>东北冰雪之旅 7天6晚</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px 40px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '❄️';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            top: -20px;
+            right: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .trip-info {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .trip-info-item {
+            text-align: center;
+        }
+
+        .trip-info-item .label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+
+        .trip-info-item .value {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .container {
+            padding: 0 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .day-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s;
+        }
+
+        .day-card:active {
+            transform: scale(0.98);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .day-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .day-date {
+            font-size: 12px;
+            color: #666;
+            background: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .day-route {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .activity-list {
+            margin-top: 10px;
+        }
+
+        .activity-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            font-size: 14px;
+            color: #555;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-time {
+            font-weight: 600;
+            color: #764ba2;
+            margin-right: 8px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .cost-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .cost-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .cost-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .total-cost {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .total-cost .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .total-cost .value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .warning-box strong {
+            color: #856404;
+        }
+
+        .tab-nav {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .food-item {
+            background: #fff;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .food-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .food-emoji {
+            font-size: 24px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+            flex: 1;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+
+        .nav-item.active {
+            color: #667eea;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 2px;
+        }
+
+        .nav-text {
+            font-size: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+
+        .city-tag {
+            display: inline-block;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .transport-info {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 10px 0;
+            color: #fff;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .transport-icon {
+            font-size: 24px;
+        }
+
+        .price-note {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 70px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>❄️ 东北冰雪之旅 ❄️</h1>
+        <div class="subtitle">上海 → 哈尔滨 → 沈阳 → 上海</div>
+        <div class="trip-info">
+            <div class="trip-info-item">
+                <div class="label">出行人数</div>
+                <div class="value">4人</div>
+            </div>
+            <div class="trip-info-item">
+                <div class="label">行程天数</div>
+                <div class="value">7天6晚</div>
+            </div>
+            <div class="trip-info-item">
+                <div class="label">推荐时间</div>
+                <div class="value">1-2月</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('itinerary')">📅 行程</button>
+            <button class="tab-btn" onclick="switchTab('cost')">💰 费用</button>
+            <button class="tab-btn" onclick="switchTab('prepare')">🎒 准备</button>
+        </div>
+
+        <!-- 行程标签页 -->
+        <div id="itinerary" class="tab-content active">
+            <div class="section">
+                <div class="section-title">🗺️ 行程路线</div>
+                <div class="highlight">
+                    <strong>城市路线：</strong><br>
+                    上海（出发）→ 哈尔滨（5天）→ 沈阳（2天）→ 上海
+                </div>
+                <div style="margin-top: 15px;">
+                    <span class="city-tag">🏙️ 上海</span>
+                    <span class="city-tag">❄️ 哈尔滨</span>
+                    <span class="city-tag">🏛️ 沈阳</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">📆 详细行程</div>
+                
+                <!-- Day 1 -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">Day 1</div>
+                        <div class="day-date">第一天</div>
+                    </div>
+                    <div class="day-route">🛫 上海 → 哈尔滨</div>
+                    <div class="transport-info">
+                        <span class="transport-icon">✈️</span>
+                        <span>飞行约3小时 | 参考价格：800-1500元/人</span>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">上午</span>
+                            乘坐早班飞机前往哈尔滨
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">下午</span>
+                            抵达酒店办理入住，休息调整
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">傍晚</span>
+                            游览中央大街、圣索菲亚大教堂
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">晚上</span>
+                            品尝锅包肉、马迭尔冰棍
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">Day 2</div>
+                        <div class="day-date">第二天</div>
+                    </div>
+                    <div class="day-route">❄️ 哈尔滨市区深度游</div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">上午</span>
+                            太阳岛雪博会，欣赏雪雕艺术
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">下午</span>
+                            参观东北虎林园（可选）或自由活动
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">傍晚</span>
+                            冰雪大世界（17:00入园最佳）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">晚上</span>
+                            欣赏冰雕灯光秀，体验冰滑梯
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ 重要提示：</strong>冰雪大世界门票约330元，建议提前网上购买
+                    </div>
+                </div>
+
+                <!-- Day 3 -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">Day 3</div>
+                        <div class="day-date">第三天</div>
+                    </div>
+                    <div class="day-route">⛷️ 哈尔滨 → 亚布力滑雪</div>
+                    <div class="transport-info">
+                        <span class="transport-icon">🚄</span>
+                        <span>高铁约2小时 | 二等座70元/人</span>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">上午</span>
+                            乘高铁前往亚布力（约2小时）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">下午</span>
+                            亚布力滑雪场体验滑雪
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">晚上</span>
+                            度假区酒店休息，可选泡温泉
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <strong>💡 滑雪费用：</strong>装备租赁150-200元，门票+索道280元，教练300-500元（可选）
+                    </div>
+                </div>
+
+                <!-- Day 4 -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">Day 4</div>
+                        <div class="day-date">第四天</div>
+                    </div>
+                    <div class="day-route">🏠 亚布力 → 雪乡</div>
+                    <div class="transport-info">
+                        <span class="transport-icon">🚐</span>
+                        <span>包车约2.5小时 | 150-200元/人</span>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">上午</span>
+                            继续滑雪半天（可选）或直接出发
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">下午</span>
+                            抵达雪乡，入住农家院（火炕体验）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">傍晚</span>
+                            漫步雪韵大街，拍摄雪蘑菇
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">晚上</span>
+                            欣赏雪乡夜景，参加篝火晚会
+                        </div>
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ 注意：</strong>雪乡门票95元，住宿需提前预订（春节期间价格较高）
+                    </div>
+                </div>
+
+                <!-- Day 5 -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">Day 5</div>
+                        <div class="day-date">第五天</div>
+                    </div>
+                    <div class="day-route">🏔️ 雪乡 → 哈尔滨 → 沈阳</div>
+                    <div class="transport-info">
+                        <span class="transport-icon">🚐+🚄</span>
+                        <span>包车5小时 + 高铁2小时</span>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">早晨</span>
+                            登羊草山看日出（可选，需6点出发）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">上午</span>
+                            乘车返回哈尔滨（约5小时）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">下午</span>
+                            乘高铁前往沈阳（约2小时）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">晚上</span>
+                            入住沈阳酒店，中街步行街晚餐
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 6 -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">Day 6</div>
+                        <div class="day-date">第六天</div>
+                    </div>
+                    <div class="day-route">🏛️ 沈阳市区游览</div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">上午</span>
+                            参观沈阳故宫（门票50元）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">中午</span>
+                            中街步行街午餐，品尝老边饺子
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">下午</span>
+                            游览张氏帅府（门票60元）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">晚上</span>
+                            太原街购物，品尝李连贵熏肉大饼
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <strong>🍜 沈阳必吃：</strong>老边饺子、李连贵熏肉大饼、马家烧麦、鸡架
+                    </div>
+                </div>
+
+                <!-- Day 7 -->
+                <div class="day-card">
+                    <div class="day-header">
+                        <div class="day-number">Day 7</div>
+                        <div class="day-date">第七天</div>
+                    </div>
+                    <div class="day-route">🛬 沈阳 → 上海</div>
+                    <div class="transport-info">
+                        <span class="transport-icon">✈️</span>
+                        <span>飞行约3小时 | 参考价格：700-1300元/人</span>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-time">上午</span>
+                            参观九一八历史博物馆（免费）
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">中午</span>
+                            购买特产：红肠、榛子、不老林糖
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-time">下午</span>
+                            前往机场，返回上海
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 费用标签页 -->
+        <div id="cost" class="tab-content">
+            <div class="section">
+                <div class="section-title">💰 费用预算明细</div>
+                
+                <div class="cost-grid">
+                    <div class="cost-item">
+                        <div class="cost-label">✈️ 往返机票</div>
+                        <div class="cost-value">1500</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">🚄 高铁/包车</div>
+                        <div class="cost-value">700</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">🏨 住宿6晚</div>
+                        <div class="cost-value">1200</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">🍜 餐饮7天</div>
+                        <div class="cost-value">1000</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">🎫 景区门票</div>
+                        <div class="cost-value">800</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">⛷️ 滑雪体验</div>
+                        <div class="cost-value">600</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">🎡 娱乐项目</div>
+                        <div class="cost-value">300</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                    <div class="cost-item">
+                        <div class="cost-label">🛍️ 购物特产</div>
+                        <div class="cost-value">400</div>
+                        <div class="price-note">元/人</div>
+                    </div>
+                </div>
+
+                <div class="total-cost">
+                    <div class="label">人均总费用</div>
+                    <div class="value">约 6,500 元</div>
+                    <div class="price-note" style="color: rgba(255,255,255,0.9); margin-top: 10px;">
+                        四人总计：约 26,000 元
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 15px;">
+                    <strong>💡 省钱小贴士：</strong><br>
+                    • 提前30天预订机票可节省30%<br>
+                    • 避开春节假期，价格可降低40%<br>
+                    • 4人拼房可节省住宿费用<br>
+                    • 自带保温杯和小食，减少景区消费
+                </div>
+
+                <div class="highlight" style="margin-top: 15px;">
+                    <strong>🎯 费用说明：</strong><br>
+                    • 淡季（12月）：人均约5,500元<br>
+                    • 平季（1月初）：人均约6,500元<br>
+                    • 旺季（春节）：人均约8,500元<br>
+                    以上价格仅供参考，实际以预订时为准
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">📊 费用分配建议</div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">交通费用</div>
+                        <div style="font-size: 12px; color: #999;">机票+高铁+包车</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; color: #667eea;">2,200元</div>
+                        <div style="font-size: 12px; color: #999;">34%</div>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">住宿费用</div>
+                        <div style="font-size: 12px; color: #999;">酒店+农家院6晚</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; color: #667eea;">1,200元</div>
+                        <div style="font-size: 12px; color: #999;">18%</div>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">餐饮费用</div>
+                        <div style="font-size: 12px; color: #999;">早中晚餐+小吃</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; color: #667eea;">1,000元</div>
+                        <div style="font-size: 12px; color: #999;">15%</div>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">游玩费用</div>
+                        <div style="font-size: 12px; color: #999;">门票+滑雪+娱乐</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; color: #667eea;">1,700元</div>
+                        <div style="font-size: 12px; color: #999;">26%</div>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">购物其他</div>
+                        <div style="font-size: 12px; color: #999;">特产+备用金</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 600; color: #667eea;">400元</div>
+                        <div style="font-size: 12px; color: #999;">7%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 准备标签页 -->
+        <div id="prepare" class="tab-content">
+            <div class="section">
+                <div class="section-title">🎒 行前准备清单</div>
+                
+                <h3 style="color: #667eea; margin: 15px 0 10px;">❄️ 保暖衣物</h3>
+                <ul class="checklist">
+                    <li>厚羽绒服（-30°C级别必备）</li>
+                    <li>保暖内衣（建议速干材质）</li>
+                    <li>防滑雪地靴（鞋底纹路深）</li>
+                    <li>厚袜子（多备3-4双）</li>
+                    <li>雷锋帽或毛线帽（能护耳）</li>
+                    <li>围巾或脖套</li>
+                    <li>防水保暖手套</li>
+                    <li>暖宝宝（至少20片）</li>
+                </ul>
+
+                <h3 style="color: #667eea; margin: 20px 0 10px;">📱 电子设备</h3>
+                <ul class="checklist">
+                    <li>充电宝2-3个（低温耗电快）</li>
+                    <li>相机+备用电池</li>
+                    <li>自拍杆/三脚架</li>
+                    <li>防水手机袋</li>
+                    <li>充电线和转换插头</li>
+                </ul>
+
+                <h3 style="color: #667eea; margin: 20px 0 10px;">🧴 日用护理</h3>
+                <ul class="checklist">
+                    <li>保温杯（装热水必备）</li>
+                    <li>润唇膏（防冻裂）</li>
+                    <li>护手霜、面霜（高保湿型）</li>
+                    <li>墨镜（防雪盲）</li>
+                    <li>感冒药、肠胃药</li>
+                    <li>创可贴、晕车药</li>
+                </ul>
+
+                <h3 style="color: #667eea; margin: 20px 0 10px;">📄 重要证件</h3>
+                <ul class="checklist">
+                    <li>身份证（必带）</li>
+                    <li>学生证（景区可打折）</li>
+                    <li>银行卡+现金500元</li>
+                    <li>机票/高铁票确认单</li>
+                    <li>酒店预订确认单</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">⚠️ 重要注意事项</div>
+                
+                <div class="warning-box">
+                    <strong>🌡️ 防寒保暖</strong><br>
+                    • 室外温度-20°C至-30°C，务必做好保暖<br>
+                    • 采用洋葱式穿衣法，方便室内外增减<br>
+                    • 保护耳朵、脸颊等容易冻伤的部位<br>
+                    • 进室内要及时脱外套，防感冒
+                </div>
+
+                <div class="warning-box">
+                    <strong>🎿 滑雪安全</strong><br>
+                    • 初学者必须请教练（300-500元）<br>
+                    • 穿戴好护具（头盔、护膝、护臀）<br>
+                    • 量力而行，不要挑战高难度雪道<br>
+                    • 摔倒时侧身倒下，保护头部
+                </div>
+
+                <div class="warning-box">
+                    <strong>📱 设备保护</strong><br>
+                    • 手机贴暖宝宝防冻关机<br>
+                    • 相机从室外进室内要装袋防结露<br>
+                    • 充电宝随身携带保持温度<br>
+                    • 提前下载离线地图
+                </div>
+
+                <div class="warning-box">
+                    <strong>💰 防坑指南</strong><br>
+                    • 雪乡住宿提前在正规平台预订<br>
+                    • 包车选择正规旅行社，签订合同<br>
+                    • 景区内消费较贵，自带水和小食<br>
+                    • 拍照点提前问清是否收费
+                </div>
+
+                <div class="highlight" style="margin-top: 15px;">
+                    <strong>📸 拍照技巧：</strong><br>
+                    • 穿红色、黄色等亮色衣服在雪地最出片<br>
+                    • 最佳拍摄时段：日出前后、黄昏、夜景灯光时<br>
+                    • 利用雪蘑菇、木栅栏、炊烟等元素构图<br>
+                    • 雪地反光强，适当降低曝光
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🍜 必吃美食清单</div>
+                
+                <div class="food-item">
+                    <div class="food-name">锅包肉</div>
+                    <div class="food-emoji">🍖</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-name">马迭尔冰棍</div>
+                    <div class="food-emoji">🍦</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-name">哈尔滨红肠</div>
+                    <div class="food-emoji">🌭</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-name">铁锅炖大鹅</div>
+                    <div class="food-emoji">🦆</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-name">杀猪菜</div>
+                    <div class="food-emoji">🥘</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-name">老边饺子</div>
+                    <div class="food-emoji">🥟</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-name">熏肉大饼</div>
+                    <div class="food-emoji">🫓</div>
+                </div>
+                <div class="food-item">
+                    <div class="food-name">冻梨/冻柿子</div>
+                    <div class="food-emoji">🍐</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎁 特产购买推荐</div>
+                
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">秋林红肠</div>
+                        <div style="font-size: 12px; color: #999;">参考价：40-60元/根</div>
+                    </div>
+                    <div class="food-emoji">🌭</div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">大列巴面包</div>
+                        <div style="font-size: 12px; color: #999;">参考价：15-25元/个</div>
+                    </div>
+                    <div class="food-emoji">🍞</div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">东北榛子</div>
+                        <div style="font-size: 12px; color: #999;">参考价：30-50元/斤</div>
+                    </div>
+                    <div class="food-emoji">🌰</div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">蓝莓干</div>
+                        <div style="font-size: 12px; color: #999;">参考价：30-50元/袋</div>
+                    </div>
+                    <div class="food-emoji">🫐</div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">俄罗斯套娃</div>
+                        <div style="font-size: 12px; color: #999;">参考价：50-200元</div>
+                    </div>
+                    <div class="food-emoji">🪆</div>
+                </div>
+                <div class="food-item">
+                    <div>
+                        <div class="food-name">不老林糖</div>
+                        <div style="font-size: 12px; color: #999;">参考价：20-30元/盒</div>
+                    </div>
+                    <div class="food-emoji">🍬</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        ↑
+    </div>
+
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active" data-tab="itinerary">
+            <div class="nav-icon">📅</div>
+            <div class="nav-text">行程</div>
+        </a>
+        <a href="#" class="nav-item" data-tab="cost">
+            <div class="nav-icon">💰</div>
+            <div class="nav-text">费用</div>
+        </a>
+        <a href="#" class="nav-item" data-tab="prepare">
+            <div class="nav-icon">🎒</div>
+            <div class="nav-text">准备</div>
+        </a>
+        <a href="#" class="nav-item" onclick="shareTrip(); return false;">
+            <div class="nav-icon">📤</div>
+            <div class="nav-text">分享</div>
+        </a>
+    </div>
+
+    <script>
+        // 标签页切换
+        function switchTab(tabName) {
+            // 隐藏所有标签内容
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // 移除所有按钮的激活状态
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // 显示选中的标签内容
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // 更新底部导航栏
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                if (item.dataset.tab === tabName) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 底部导航栏切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                const tab = this.dataset.tab;
+                if (tab) {
+                    e.preventDefault();
+                    
+                    // 更新底部导航
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 切换标签页
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                    document.getElementById(tab).classList.add('active');
+                    
+                    // 更新顶部按钮
+                    document.querySelectorAll('.tab-btn').forEach((btn, index) => {
+                        btn.classList.remove('active');
+                        const tabs = ['itinerary', 'cost', 'prepare'];
+                        if (tabs[index] === tab) {
+                            btn.classList.add('active');
+                        }
+                    });
+                    
+                    // 滚动到顶部
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 滚动到顶部按钮
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // 分享功能
+        function shareTrip() {
+            const shareData = {
+                title: '东北冰雪之旅 7天6晚',
+                text: '上海→哈尔滨→沈阳→上海，感受冰雪魅力！',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData)
+                    .then(() => console.log('分享成功'))
+                    .catch((error) => console.log('分享失败', error));
+            } else {
+                // 降级方案：复制链接
+                const textArea = document.createElement('textarea');
+                textArea.value = window.location.href;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    alert('链接已复制到剪贴板！');
+                } catch (err) {
+                    alert('复制失败，请手动复制链接');
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.section').forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // 防止双击缩放（移动端体验优化）
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
