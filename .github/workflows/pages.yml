@@ -1,4 +1,5 @@
 # GitHub Pages 自动部署配置
+# 仓库: https://github.com/loyalyonggang/haerbin01
 name: Deploy to GitHub Pages
 
 on:

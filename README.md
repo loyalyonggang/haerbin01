@@ -5,7 +5,7 @@
 
 ## 📱 在线体验
 
-🌐 **GitHub Pages 访问地址：** [https://loyalyonggang.github.io/haerbin/](https://loyalyonggang.github.io/haerbin/)
+🌐 **GitHub Pages 访问地址：** [https://loyalyonggang.github.io/haerbin01/](https://loyalyonggang.github.io/haerbin01/)
 
 > 推荐用手机浏览器打开，获得最佳体验！
 
@@ -83,15 +83,15 @@ haerbin/
 
 ### 在线访问
 
-直接访问 GitHub Pages：[https://loyalyonggang.github.io/haerbin/](https://loyalyonggang.github.io/haerbin/)
+直接访问 GitHub Pages：[https://loyalyonggang.github.io/haerbin01/](https://loyalyonggang.github.io/haerbin01/)
 
 ### 本地运行
 
 1. 克隆项目
 
 ```bash
-git clone https://github.com/loyalyonggang/haerbin.git
-cd haerbin
+git clone https://github.com/loyalyonggang/haerbin0101.git
+cd haerbin01
 ```
 
 2. 用浏览器打开 `index.html` 文件
@@ -231,7 +231,7 @@ xdg-open index.html
 如有问题或建议，欢迎联系：
 
 - GitHub: [@loyalyonggang](https://github.com/loyalyonggang)
-- 项目地址: [https://github.com/loyalyonggang/haerbin](https://github.com/loyalyonggang/haerbin)
+- 项目地址: [https://github.com/loyalyonggang/haerbin01](https://github.com/loyalyonggang/haerbin01)
 
 ---
 
